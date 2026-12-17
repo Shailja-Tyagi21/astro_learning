@@ -1,20 +1,33 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const pageTitle = "About Me";
+const identity = {
+  firstName: "Shailja",
+  country: "India",
+  occupation: "Automation Tester",
+  hobbies: ["sleeping" , "sulking" , "being lazy"],
+};
+const skills = ["HTML", "CSS", "JavaScript", "React", "Astro"];
+const happy=true;
+const finished=false;
+const goal=3;
+const skillColor = "crimson";
+const fontWeight = "bold";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-  <h1>My Astro Site</h1>
-
-  <h1>About Me</h1>
-
+<BaseLayout pageTitle={pageTitle}>
+  <style define:vars={{skillColor, fontWeight , textCase: "uppercase"}}>
+      :global(body h1) {
+          color: purple;
+          font-size: 4rem;
+          background-color: green;
+      }
+      .skill {
+        color: var(--skillColor);
+        font-weight: var(--fontWeight);
+        text-transform: var(--textCase);
+      }
+  </style>
   <h2>My journey into web development!</h2>
 
   <p>
@@ -26,10 +39,19 @@
     I am excited to explore frontend development
     and build real-world projects.
   </p>
-    <nav>
-        <a href="/">Home</a><br>
-        <a href="/about/">About</a><br>
-        <a href="/blog/">Blog</a><br>
-    </nav>
-</body>
-</html>
+  {happy && <p>I am not happy</p>}
+  {finished && <p>Exercise is not yet finished</p>}
+  {goal >=3 && <p>My goal is to see study</p>}
+  <ul>
+    <li>First Name : {identity.firstName}</li>
+    <li>Country : {identity.country}</li>
+    <li>Occupation : {identity.occupation}</li>
+    <li>Hobbies : {identity.hobbies.join(", ")}</li>
+    {skills.map((skill) => <li class="skill">{skill}</li>)}
+    {identity.hobbies.length >= 2 &&
+        <li>
+        Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}
+        </li>
+    }
+  </ul>
+</BaseLayout>

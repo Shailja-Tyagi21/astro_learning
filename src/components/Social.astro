@@ -1,0 +1,20 @@
+
+---
+const { platform, username } = Astro.props;
+const message = platform === "instagram" ? "Follow me on Instagram!" : `Check out my code on GitHub`;
+---
+<style>
+  a {
+    padding: 0.5rem 1rem;
+    color: white;
+    background-color: #4c1d95;
+    text-decoration: none;
+  }
+</style>
+<p>
+    {message}
+<a href={`https://www.${platform}.com/${username}`}>
+  {platform}
+</a>
+</p>
+
